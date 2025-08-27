@@ -1,0 +1,127 @@
+<import name="item" src="../../components/item"></import>
+<import name="InputMethod" src="../../InputMethod/InputMethod"></import>
+
+<import name="appbar" src="../../components/appbar"></import>
+<template>
+  <div class="page">
+    <scroll scroll-y="{{ true }}" class="content-{{ device }}">
+      <div class="input" @click="changeState">
+        <text class="title" if="{{ word != '' }}">{{ word }}_</text>
+        <text class="title" style="color: gray" else>单击以输入</text>
+      </div>
+      <item for="{{ show_words }}" value="{{ $item }}" @touch="push($item)"></item>
+    </scroll>
+    <InputMethod
+      hide="{{ hide }}"
+      keyboardtype="{{ keyboardtype }}"
+      maxlength="5"
+      vibratemode="{{ vibratemode }}"
+      screentype="{{ screentype }}"
+      @delete="onDelete"
+      @complete="onComplete"
+    ></InputMethod>
+    <appbar title="Search"></appbar>
+  </div>
+</template>
+
+<script>
+import mapping from "../../words/mapping.json"
+import router from "@system.router"
+function fuzzySearch(str, query) {
+  str = str.toLowerCase()
+  query = query.toLowerCase()
+  let i = 0,
+    lastSearched = -1,
+    current = query[i]
+
+  while (current) {
+    if (!~(lastSearched = str.indexOf(current, lastSearched + 1))) {
+      return false
+    }
+    current = query[++i]
+  }
+  return true
+}
+export default {
+  protected: {
+    word: ""
+  },
+  private: {
+    device: "",
+    screen_type: "",
+    translation: "",
+    exchange: [],
+    word: "",
+    hide: true,
+    pattern_words: [],
+    show_words: [],
+    keyboardtype: "QWERTY", //QWERTY, T9
+    screentype: "rect" //pill-shaped, rect, circle
+  },
+  onInit() {
+    this.device = this.$app.$def.device.device
+    this.screen_type = this.$app.$def.device.screen_type
+  },
+  onVisibilityChange(evt) {
+    console.log("显示状态变更:" + JSON.stringify(evt))
+  },
+  onKeyDown(evt) {
+    // this.textValue += evt.detail.content;
+    console.log("按下按键:" + JSON.stringify(evt))
+  },
+  onDelete() {
+    this.word = this.word.slice(0, -1)
+    this.pattern_words.pop()
+    if (this.pattern_words.length != 0) {
+      this.show_words = this.pattern_words[this.pattern_words.length - 1].slice(0, 10)
+    }
+    console.log("删除字符")
+  },
+  changeState() {
+    this.hide = !this.hide
+  },
+  onComplete(evt) {
+    this.word += evt.detail.content
+    if (this.word.length == 1) {
+      this.pattern_words.push(mapping["words"][this.word.toLowerCase()])
+      this.show_words = this.pattern_words[0].slice(0, 10)
+    } else {
+      this.search()
+    }
+    console.log("返回字符:" + JSON.stringify(evt))
+  },
+  push(word) {
+    router.push({
+      uri: "/pages/detail/" + word[0],
+      params: {
+        word: word
+      }
+    })
+  },
+  search() {
+    const new_words = this.pattern_words[this.pattern_words.length - 1].filter((e) =>
+      fuzzySearch(e, this.word)
+    )
+    this.pattern_words.push(new_words)
+    this.show_words = this.pattern_words[this.pattern_words.length - 1].slice(0, 10)
+  },
+  onShow() {}
+}
+</script>
+
+<style lang="scss">
+@use "../../material/base.scss";
+@use "../../material/app_bar.scss";
+@use "../../material/card.scss";
+.input {
+  width: 96%;
+  padding-left: 10px;
+  height: 70px;
+  margin-left: 4%;
+  margin-bottom: 4px;
+  margin-top: 2px;
+  border-color: white;
+  border-radius: 9px;
+  border-width: 1px;
+}
+</style>

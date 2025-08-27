@@ -1,0 +1,46 @@
+
+<import name="appbar" src="../../components/appbar"></import>
+<template>
+  <div class="page">
+   <scroll scroll-y="{{true}}" class='content-{{device}}'>
+    <div class='card'>
+      <text class='card__title'>Developer: @asahiqin</text>
+    </div>
+    <div class='card'>
+      <text class='card__title'>Version: 0.1.0-alpha</text>
+    </div>
+    <div class='card'>
+      <text class='card__title'>特别鸣谢:skywind3000/ECDICT</text>
+    </div>
+   </scroll>
+    <appbar title="关于"></appbar>
+  </div>
+</template>
+
+<script>
+
+
+export default {
+  protected:{
+    word:""
+  },
+  private: {
+    device: "",
+    screen_type: "",
+    translation: "",
+    exchange: []
+  },
+  onInit(){
+    this.device = this.$app.$def.device.device
+    this.screen_type = this.$app.$def.device.screen_type
+  }
+}
+</script>
+
+<style lang="scss">
+@use "../../material/base.scss";
+@use "../../material/app_bar.scss";
+@use "../../material/card.scss";
+</style>
+
+

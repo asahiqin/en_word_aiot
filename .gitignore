@@ -1,0 +1,12 @@
+/.nyc_output
+/coverage
+/node_modules
+/sign
+/dist
+/build
+.husky/
+.venv
+src/words
+src/pages/detail
+yarn.lock
+.DS_stoee

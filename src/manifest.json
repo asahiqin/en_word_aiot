@@ -1,0 +1,124 @@
+{
+  "package": "io.github.asahiqin.en_word_aiot",
+  "name": "英语工具",
+  "versionName": "v0.1.0-alpha",
+  "versionCode": 1,
+  "minPlatformVersion": 1000,
+  "icon": "/common/logo.png",
+  "deviceTypeList": [
+    "watch"
+  ],
+  "features": [
+    {
+      "name": "system.router"
+    },
+    {
+      "name": "system.vibrator"
+    },
+    {
+      "name": "system.device"
+    }
+  ],
+  "config": {
+    "logLevel": "log",
+    "designWidth": "device-width"
+  },
+  "router": {
+    "entry": "pages/index",
+    "pages": {
+      "pages/index": {
+        "component": "index"
+      },
+      "pages/all": {
+        "component": "all"
+      },
+      "pages/info": {
+        "component": "info"
+      },
+      "pages/search": {
+        "component": "search"
+      },
+      "pages/all_submenu": {
+        "component": "submenu"
+      },
+      "pages/detail/a": {
+        "component": "a"
+      },
+      "pages/detail/b": {
+        "component": "b"
+      },
+      "pages/detail/c": {
+        "component": "c"
+      },
+      "pages/detail/d": {
+        "component": "d"
+      },
+      "pages/detail/e": {
+        "component": "e"
+      },
+      "pages/detail/f": {
+        "component": "f"
+      },
+      "pages/detail/g": {
+        "component": "g"
+      },
+      "pages/detail/h": {
+        "component": "h"
+      },
+      "pages/detail/i": {
+        "component": "i"
+      },
+      "pages/detail/j": {
+        "component": "j"
+      },
+      "pages/detail/k": {
+        "component": "k"
+      },
+      "pages/detail/l": {
+        "component": "l"
+      },
+      "pages/detail/m": {
+        "component": "m"
+      },
+      "pages/detail/n": {
+        "component": "n"
+      },
+      "pages/detail/o": {
+        "component": "o"
+      },
+      "pages/detail/p": {
+        "component": "p"
+      },
+      "pages/detail/q": {
+        "component": "q"
+      },
+      "pages/detail/r": {
+        "component": "r"
+      },
+      "pages/detail/s": {
+        "component": "s"
+      },
+      "pages/detail/t": {
+        "component": "t"
+      },
+      "pages/detail/u": {
+        "component": "u"
+      },
+      "pages/detail/v": {
+        "component": "v"
+      },
+      "pages/detail/w": {
+        "component": "w"
+      },
+      "pages/detail/x": {
+        "component": "x"
+      },
+      "pages/detail/y": {
+        "component": "y"
+      },
+      "pages/detail/z": {
+        "component": "z"
+      }
+    }
+  }
+}

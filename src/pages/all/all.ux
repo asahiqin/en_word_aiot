@@ -1,0 +1,42 @@
+<import name="item" src="../../components/item"></import>
+<import name="appbar" src="../../components/appbar"></import>
+<template>
+  <div class="page">
+    <scroll scroll-y="{{true}}" class='content-{{device}}'>
+      <item for="{{char}}" value="{{$item}}" @touch="push($item)"></item>
+    </scroll>
+    <appbar title="总览"></appbar>
+  </div>
+</template>
+
+<script>
+import router from "@system.router"
+
+export default {
+  private: {
+    device: "",
+    screen_type: "",
+    char: []
+  },
+  push(char){
+    router.push({
+      uri: "/pages/all_submenu",
+      params:{
+        char: char
+      }
+    })
+  },
+  onInit(){
+    for(var c of "abcdefghijklmnopqrstuvwxyz"){
+      this.char.push(c)
+    }
+    this.device = this.$app.$def.device.device
+    this.screen_type = this.$app.$def.device.screen_type
+  },
+}
+</script>
+
+<style lang="scss">
+@use "../../material/base.scss";
+@use "../../material/app_bar.scss"
+</style>
